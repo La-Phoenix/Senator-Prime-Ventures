@@ -37,3 +37,11 @@ Do not set `ALLOW_MOCK_PAY` or `ALLOW_LOCAL_UPLOADS`. Vercel runs `vercel-build`
 
 3. In Paystack, set the webhook URL to `https://<your domain>/api/paystack/webhook`.
 4. In admin, add your categories (or run `DATABASE_URL='<neon url>' npm run db:seed` once for four starters), delivery areas and products. Nothing from your local database is copied across.
+
+Create the database in **London** (`aws-eu-west-2`); `vercel.json` runs the app there too.
+
+## Appear on Google
+1. Set `NEXT_PUBLIC_SITE_URL` to the exact public address and redeploy (use your own domain once you have one).
+2. In [Google Search Console](https://search.google.com/search-console), add a **URL prefix** property for that address and choose **HTML tag**. Put the tag's `content` value in `GOOGLE_SITE_VERIFICATION` on Vercel, redeploy, then press Verify.
+3. Under Sitemaps, submit `sitemap.xml`. Under URL inspection, request indexing for the home page.
+4. Link to the site from the business's Instagram, Facebook, TikTok and WhatsApp Business profile, and create a Google Business Profile.

@@ -6,7 +6,7 @@ Read this first. Product detail: `docs/BRIEF.md`. Look and motion: `docs/DESIGN.
 A multi-category online store (appliances, furniture, stationery, automobiles) with an admin, in one Next.js repo.
 
 ## Status
-Built: admin sign-in, categories, products (photos and optional video), showroom builder; public store home, showroom, category, product, search and WhatsApp; installable apps for store and admin; bag, guest checkout with Paystack, orders, delivery areas and order tracking; stays (selling mode "stay": booking calendar, manual closed nights, Airbnb iCal sync); receipts (image, WhatsApp share, print); optional price ("on request") outside Buy now.
+Built: admin sign-in, categories, products (photos and optional video), showroom builder; public store home, showroom, category, product, search and WhatsApp; installable apps for store and admin; bag, guest checkout with Paystack, orders, delivery areas and order tracking; stays (selling mode "stay": booking calendar, manual closed nights, Airbnb iCal sync); receipts (image, WhatsApp share, print); optional price ("on request") outside Buy now; SEO (metadata, sitemap, robots, structured data).
 Next, in order: reservations and enquiries; emailed receipts; home page slides and settings in admin; saved items; polish and audit.
 Not yet confirmed: a completed Paystack test payment (their page blocks automated browsers) the `whsec_` webhook signature format, and calendar sync against a real Airbnb link.
 The approved prototype is the visual reference (see `docs/DESIGN.md`). Only show menu items and buttons that work.

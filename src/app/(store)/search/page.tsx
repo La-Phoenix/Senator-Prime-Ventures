@@ -1,7 +1,7 @@
 import { Listing, toSort } from "@/components/Listing";
 import { publicProducts } from "@/lib/store";
 
-export const metadata = { title: "Search" };
+export const metadata = { title: "Search", robots: { index: false } };
 export default async function Search({ searchParams }: { searchParams: Promise<{ q?: string; sort?: string }> }) {
   const query = await searchParams;
   const q = String(query.q ?? "").trim().slice(0, 60), sort = toSort(query.sort);

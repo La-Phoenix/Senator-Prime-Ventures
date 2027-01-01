@@ -18,7 +18,7 @@ export function Hero({ slides }: { slides: Slide[] }) {
     <section className={paused ? "stage paused" : "stage"} aria-roledescription="carousel">
       {slides.map((x, i) => <img key={x.label} src={x.image} alt="" className={i === at ? "slide on" : "slide"} loading={i ? "lazy" : "eager"} fetchPriority={i ? "auto" : "high"} />)}
       <div className="shade" />
-      <div className="hero-text" key={at}><h1>{s.title}</h1><p>{s.text}</p><div><Link className="btn gold" href={s.href}>Shop {s.label.toLowerCase()}</Link></div></div>
+      <div className="hero-text" key={at}><h1><small className="eyebrow">Senator Prime Ventures</small>{s.title}</h1><p>{s.text}</p><div><Link className="btn gold" href={s.href}>Shop {s.label.toLowerCase()}</Link></div></div>
       <div className="progress">
         {slides.map((x, i) => <button key={x.label} type="button" className={i === at ? "on" : ""} aria-current={i === at} onClick={() => setAt(i)}><span>{x.label}</span><i>{i === at && <b />}</i></button>)}
         <button type="button" className="pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>{paused ? "▶" : "❚❚"}</button>

@@ -5,7 +5,10 @@ import { Hero, type Slide } from "@/components/Hero";
 import { HomeReceipts } from "@/components/HomeReceipts";
 import { ProductCard } from "@/components/ProductCard";
 import { Showroom } from "@/components/Showroom";
+import { JsonLd } from "@/components/JsonLd";
+import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { sized } from "@/lib/media";
+import { absolute, clip, pageMeta, SITE_NAME } from "@/lib/seo";
 import { priceLabel } from "@/lib/money";
 import { listScenes } from "@/lib/showroom";
 import { publicProduct, publicProducts, visibleCategories } from "@/lib/store";
@@ -18,6 +21,17 @@ const SLIDES = [
   { slug: "stationery", label: "Stationery", title: "The finer tools of good work", text: "Notebooks, pens and desk essentials.", image: "/hero/h_stationery.jpg" },
 ];
 
+export async function generateMetadata() {
+  const names = (await visibleCategories()).map((c) => c.name.toLowerCase());
+  return pageMeta({ path: "/", description: clip(`Senator Prime Ventures in Nigeria: ${names.join(", ")}. Order online with Paystack or chat with us on WhatsApp.`) });
+}
+
+const business = [
+  { "@type": "WebSite", name: SITE_NAME, alternateName: "Senator Prime", url: absolute("/") },
+  { "@type": "Organization", name: SITE_NAME, alternateName: "Senator Prime", url: absolute("/"), logo: absolute("/icons/icon-512.png"),
+    contactPoint: { "@type": "ContactPoint", telephone: `+${WHATSAPP_NUMBER}`, contactType: "customer service", areaServed: "NG" } },
+];
+
 export default async function Home() {
   const [categories, products, scenes] = await Promise.all([visibleCategories(), publicProducts(), listScenes(true)]);
   const stays = products.filter((p) => p.sellingMode === "stay"), goods = products.filter((p) => p.sellingMode !== "stay");
@@ -25,6 +39,7 @@ export default async function Home() {
   const slides: Slide[] = SLIDES.map((s) => ({ ...s, href: categories.some((c) => c.slug === s.slug) ? `/c/${s.slug}` : "/shop" }));
   return (
     <main className="enter">
+      <JsonLd data={{ "@context": "https://schema.org", "@graph": business }} />
       <div className="wrap"><Hero slides={slides} /></div>
       {categories.length > 0 && (
         <section className="wrap sec"><div className="head"><h2>Shop by category</h2><Link className="ghost" href="/shop">See everything</Link></div>
