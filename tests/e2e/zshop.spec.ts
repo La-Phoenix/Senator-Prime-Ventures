@@ -45,6 +45,7 @@ test("bag, checkout, demo payment, admin fulfilment and tracking", async ({ page
   await expect(page.getByRole("button", { name: "Mark out for delivery" })).toBeVisible();
 
   await page.goto("/");
+  await page.getByRole("button", { name: "Pause moving banner" }).click();
   await page.getByRole("link", { name: "Track an order or get your receipt →" }).click();
   await page.getByLabel("Order number").fill("SPV-1001");
   await page.getByLabel("Phone number used").fill("08012345678");

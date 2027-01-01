@@ -18,9 +18,9 @@ export default async function ShowroomAdmin({ searchParams }: { searchParams: Pr
       <section className="box" aria-label="Your scenes">
         {!scenes.length && <p className="muted">No scenes yet. Add your first one below.</p>}
         {scenes.map((s) => (
-          <div className="line" key={s.id}>
+          <div className="line open" key={s.id}>
             <img className="thumb" src={s.image} alt="" />
-            <div className="grow"><strong>{s.name}</strong> {!s.visible && <span className="pill">Hidden</span>}<div className="muted">{s.tags.length} {s.tags.length === 1 ? "product" : "products"} marked</div></div>
+            <div className="grow"><Link className="cover" href={`/admin/showroom/${s.id}`}><strong>{s.name}</strong></Link> {!s.visible && <span className="pill">Hidden</span>}<div className="muted">{s.tags.length} {s.tags.length === 1 ? "product" : "products"} marked</div></div>
             <Link className="ghost" href={`/admin/showroom/${s.id}`}>Mark products</Link>
             <form action={toggleScene}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="visible" value={String(!s.visible)} /><button className="ghost">{s.visible ? "Hide" : "Show"}</button></form>
             <form action={deleteScene}><input type="hidden" name="id" value={s.id} /><ConfirmButton question={`Delete the scene ${s.name}?`}>Delete</ConfirmButton></form>

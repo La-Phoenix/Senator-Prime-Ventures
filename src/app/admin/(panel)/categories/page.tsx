@@ -17,9 +17,9 @@ export default async function Categories({ searchParams }: { searchParams: Promi
       <section className="box" aria-label="Your categories">
         {!categories.length && <p className="muted">No categories yet. Add your first one below.</p>}
         {categories.map((c, i) => (
-          <div className="line" key={c.id}>
+          <div className="line open" key={c.id}>
             <div className="grow">
-              <strong>{c.name}</strong> <span className="pill">{SELLING_MODES[c.sellingMode]}</span> {!c.visible && <span className="pill">Hidden</span>}
+              <Link className="cover" href={`/admin/categories/${c.id}`}><strong>{c.name}</strong></Link> <span className="pill">{SELLING_MODES[c.sellingMode]}</span> {!c.visible && <span className="pill">Hidden</span>}
               <div className="muted">{c.fields.map((f) => f.label).join(", ") || "No extra fields"}</div>
             </div>
             <form action={reorderCategory} className="row"><input type="hidden" name="id" value={c.id} />

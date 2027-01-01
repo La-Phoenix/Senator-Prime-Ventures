@@ -12,5 +12,5 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
   if (!product) notFound();
   const { notice } = await searchParams;
   const stay = categories.find((c) => c.id === product.categoryId)?.sellingMode === "stay";
-  return <><Link href="/admin/products">← All products</Link><h1>{product.name}</h1><Notice text={notice} /><ProductForm categories={categories} product={product} />{stay && <StayCalendarAdmin id={product.id} linked={!!product.calendarUrl} syncedAt={product.calendarSyncedAt} />}</>;
+  return <><Link href="/admin/products">← All products</Link><div className="row between"><h1>{product.name}</h1>{product.status === "published" && <a className="ghost" href={`/p/${product.slug}`} target="_blank" rel="noreferrer">View in store</a>}</div><Notice text={notice} /><ProductForm categories={categories} product={product} />{stay && <StayCalendarAdmin id={product.id} linked={!!product.calendarUrl} syncedAt={product.calendarSyncedAt} />}</>;
 }

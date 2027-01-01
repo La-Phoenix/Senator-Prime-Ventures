@@ -17,10 +17,10 @@ export default async function Products({ searchParams }: { searchParams: Promise
       <section className="box" aria-label="Your products">
         {!products.length && <p className="muted">No products yet. Add your first one with a photo.</p>}
         {products.map((p) => (
-          <div className="line" key={p.id}>
+          <div className="line open" key={p.id}>
             {p.cover ? <img className="thumb" src={p.cover} alt="" /> : <span className="thumb" />}
             <div className="grow">
-              <strong>{p.name}</strong> <span className="pill">{p.status === "published" ? "Published" : "Draft"}</span> {p.hasVideo && <span className="pill">Video</span>}
+              <Link className="cover" href={`/admin/products/${p.id}`}><strong>{p.name}</strong> ›</Link> <span className="pill">{p.status === "published" ? "Published" : "Draft"}</span> {p.hasVideo && <span className="pill">Video</span>}
               <div className="muted">{p.category} · {priceLabel(p.priceKobo)} · {p.quantity} in stock</div>
             </div>
             <form action={toggleProduct}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="publish" value={String(p.status !== "published")} /><button className="ghost">{p.status === "published" ? "Unpublish" : "Publish"}</button></form>

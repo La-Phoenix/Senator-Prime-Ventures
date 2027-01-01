@@ -76,11 +76,13 @@ export async function untagScene(form: FormData) { await requireAdmin(); await r
 export async function toggleScene(form: FormData) { await requireAdmin(); await setSceneVisible(idOf(form), form.get("visible") === "true"); done("/admin/showroom"); }
 export async function deleteScene(form: FormData) { await requireAdmin(); await removeScene(idOf(form)); done("/admin/showroom", "Scene deleted."); }
 
+// Return to wherever the button was pressed, but never outside the orders pages.
+const ordersPage = (form: FormData) => { const back = String(form.get("back")); return /^\/admin\/orders(\/SPV-\d+)?$/.test(back) ? back : "/admin/orders"; };
 export async function advanceOrder(form: FormData) {
   await requireAdmin();
   try { await moveOrder(idOf(form), String(form.get("to")) as Status); }
-  catch (e) { if (e instanceof OrderError) done("/admin/orders", e.message); throw e; }
-  done("/admin/orders");
+  catch (e) { if (e instanceof OrderError) done(ordersPage(form), e.message); throw e; }
+  done(ordersPage(form));
 }
 export async function saveZone(form: FormData) {
   await requireAdmin();
@@ -110,6 +112,6 @@ export async function syncStayCalendar(form: FormData) {
 export async function confirmStayRequest(form: FormData) {
   await requireAdmin();
   try { await confirmRequest(idOf(form)); }
-  catch (e) { if (e instanceof OrderError) done("/admin/orders", e.message); throw e; }
-  done("/admin/orders", "Confirmed. Those nights are now closed.");
+  catch (e) { if (e instanceof OrderError) done(ordersPage(form), e.message); throw e; }
+  done(ordersPage(form), "Confirmed. Those nights are now closed.");
 }

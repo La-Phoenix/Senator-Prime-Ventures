@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { BagButton, BagDrawer } from "@/components/Bag";
 import { InstallApp } from "@/components/InstallApp";
+import { InstallNudge } from "@/components/InstallNudge";
 import { Seal } from "@/components/Seal";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
+import { Ticker } from "@/components/Ticker";
 import { visibleCategories } from "@/lib/store";
 import { HELLO, whatsappLink } from "@/lib/whatsapp";
 import "./store.css";
@@ -13,9 +15,16 @@ export const dynamic = "force-dynamic";
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const categories = await visibleCategories();
   const wa = whatsappLink(HELLO);
+  // Only things that are true of the store today; categories come from the admin.
+  const highlights = [
+    { text: "Track an order or get your receipt →", href: "/track" },
+    ...categories.map((c) => ({ text: c.sellingMode === "stay" ? `Book a stay: ${c.name}` : `Shop ${c.name.toLowerCase()}`, href: `/c/${c.slug}` })),
+    { text: "Pay securely with Paystack", href: "/shop" },
+    { text: "Chat with us on WhatsApp", href: wa },
+  ];
   return (
     <div className="store">
-      <div className="trk"><Link href="/track">Track an order or get your receipt →</Link></div>
+      <Ticker items={highlights} />
       <header className="hd">
         <div className="wrap hd-row">
           <Link href="/" className="brand"><Seal /><span>SENATOR<small>PRIME VENTURES</small></span></Link>
@@ -36,6 +45,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <a className="fab" href={wa} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">Chat</a>
       <nav className="tabbar" aria-label="Main"><Link href="/">Home</Link><Link href="/shop">Shop</Link><Link href="/search">Search</Link><BagButton className="" /><Link href="/track">Track</Link></nav>
       <BagDrawer />
+      <InstallNudge app="our app" storageKey="spv-install-store" />
     </div>
   );
 }

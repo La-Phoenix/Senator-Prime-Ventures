@@ -145,7 +145,7 @@ test("store: home, sorting, bag, pickup checkout, receipts, tracking, webhook", 
   await page.getByRole("button", { name: "Pause slideshow" }).click();
   await page.locator(".progress button").nth(2).click();
   await expect(page.locator(".hero-text h1")).toContainText("Inspect it");
-  await page.getByRole("link", { name: "Shop automobiles" }).click();
+  await page.locator(".hero-text").getByRole("link", { name: "Shop automobiles" }).click();
   await expect(page).toHaveURL(/\/c\/automobiles/);
   await expect(page.getByText("Nothing here yet.")).toBeVisible();
 
