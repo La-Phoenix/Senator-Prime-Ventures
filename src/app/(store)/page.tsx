@@ -23,7 +23,7 @@ const SLIDES = [
 
 export async function generateMetadata() {
   const names = (await visibleCategories()).map((c) => c.name.toLowerCase());
-  return pageMeta({ path: "/", description: clip(`Senator Prime Ventures in Nigeria: ${names.join(", ")}. Order online with Paystack or chat with us on WhatsApp.`) });
+  return pageMeta({ path: "/", description: clip(`Senator Prime Ventures in Nigeria${names.length ? `: ${names.join(", ")}` : ""}. Order online with Paystack or chat with us on WhatsApp.`) });
 }
 
 const business = [
